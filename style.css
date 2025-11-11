@@ -1,0 +1,286 @@
+        /*
+          Assignment 3: Parameterize Your Picture
+          -----------------------------------------
+          Description: Refactoring the CSS Night Scene to use
+          CSS Custom Properties (Variables) and adding three themes.
+
+          CUSTOM PROPERTIES (:root)
+          --------------------------
+          --page-bg: The background color of the whole page.
+          --scene-border: The color of the "frame" around the art.
+          --scene-shadow: The glow effect of the frame.
+          
+          --sky-top, --sky-mid, --sky-bottom: The three colors 
+            for the sky's linear gradient.
+          
+          --orb-color: The main color of the moon/sun.
+          --orb-glow: The glow color of the moon/sun.
+          --orb-size: The width/height of the moon/sun.
+          --orb-top, --orb-right: Position of the moon/sun.
+          
+          --star-color: The color of the stars.
+          --star-glow: The glow of the stars.
+          --star-transform: Rotation for the diamond star.
+          
+          --mtn-back-color: Color of the distant mountain.
+          --mtn-front-color: Color of the closer mountain.
+          --ground-color: Color of the foreground.
+
+          THEMES
+          --------------------------
+          1. Default (Night Theme): The original dark blue/purple scene.
+          2. .sunset-theme (Sunset Theme): A warm theme with a 
+             bright sun, orange sky, and dark silhouetted mountains.
+          3. .magic-theme (Magic Twilight): A pink/purple theme
+             with twinkling (blinking) stars.
+        */
+
+        /* --- 1. Keyframes for Blinking Stars --- */
+        /* This is for the 3rd theme */
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.2;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+        /* --- 2. Main Variables (Default "Night" Theme) --- */
+        :root {
+            /* General */
+            --page-bg: #0b0c10;
+            --scene-border: #fff;
+            --scene-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+
+            /* Sky */
+            --sky-top: #0a0a23;
+            --sky-mid: #000033;
+            --sky-bottom: #1a1a4d;
+
+            /* Moon/Sun "Orb" */
+            --orb-color: #f0f0d0;
+            --orb-glow: #f0f0d0;
+            --orb-size: 100px;
+            --orb-top: 50px;
+            --orb-right: 80px;
+
+            /* Stars */
+            --star-color: #fff;
+            --star-glow: 0 0 5px #fff;
+            --star-transform: rotate(45deg);
+            --star-animation: none;
+            /* Default: no animation */
+
+            /* Landscape */
+            --mtn-back-color: #2a2a5f;
+            --mtn-front-color: #3d3d8f;
+            --ground-color: #1a1a3a;
+        }
+
+
+        /* --- 3. Theme 2: Sunset Theme --- */
+        .sunset-theme {
+            /* General */
+            --scene-border: #FFD700;
+            --scene-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+
+            /* Sky */
+            --sky-top: #ff7e5f;
+            --sky-mid: #feb47b;
+            --sky-bottom: #ff6a00;
+
+            /* Sun */
+            --orb-color: #ffff00;
+            --orb-glow: #ffff00;
+
+            /* Hide stars by making them transparent */
+            --star-color: transparent;
+            --star-glow: none;
+
+            /* Landscape (Silhouettes) */
+            --mtn-back-color: #1a1a1a;
+            --mtn-front-color: #111111;
+            --ground-color: #000000;
+        }
+
+
+        /* --- 4. Theme 3: Magic Twilight (Blinking Stars) --- */
+        .magic-theme {
+            /* General */
+            --scene-border: #ffabf1;
+            --scene-shadow: 0 0 25px rgba(255, 171, 241, 0.7);
+
+            /* Sky */
+            --sky-top: #23074d;
+            --sky-mid: #cc5333;
+            --sky-bottom: #ff00cc;
+
+            /* Moon */
+            --orb-color: #e6e6fa;
+            --orb-glow: #e6e6fa;
+
+            /* Stars (This is the key part) */
+            --star-color: #fff;
+            --star-glow: 0 0 10px #fff;
+            /* Apply the blinking animation */
+            --star-animation: blink 1.5s infinite alternate;
+
+            /* Landscape */
+            --mtn-back-color: #1a0529;
+            --mtn-front-color: #2b0b40;
+            --ground-color: #10021a;
+        }
+
+
+        /* --- 5. General Setup --- */
+        body {
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            /* Space between the scenes */
+            /* Use variable for page background */
+            background-color: var(--page-bg, #0b0c10);
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        /* --- 6. The "Scene" (Now uses variables) --- */
+        .scene {
+            width: 800px;
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+
+            /* Sky gradient now uses variables */
+            background: linear-gradient(var(--sky-top, #0a0a23),
+                    var(--sky-mid, #000033),
+                    var(--sky-bottom, #1a1a4d));
+
+            /* Border and shadow now use variables */
+            border: 3px solid var(--scene-border, #fff);
+            box-shadow: var(--scene-shadow, 0 0 25px rgba(255, 255, 255, 0.5));
+        }
+
+
+        /* --- 7. The Moon/Sun "Orb" (Now uses variables) --- */
+        .moon {
+            /* Size and color use variables */
+            width: var(--orb-size, 100px);
+            height: var(--orb-size, 100px);
+            background-color: var(--orb-color, #f0f0d0);
+            border-radius: 50%;
+
+            /* Glow uses variables */
+            box-shadow: 0 0 30px var(--orb-glow, #f0f0d0),
+                0 0 60px var(--orb-glow, #f0f0d0);
+
+            /* Position uses variables */
+            position: absolute;
+            top: var(--orb-top, 50px);
+            right: var(--orb-right, 80px);
+
+            /* Add a transition to make theme changes smooth */
+            transition: background-color 0.5s, box-shadow 0.5s;
+        }
+
+
+        /* --- 8. The Stars (Now uses variables) --- */
+        .star {
+            width: 4px;
+            height: 4px;
+            /* Color and glow use variables */
+            background-color: var(--star-color, #fff);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: var(--star-glow, 0 0 5px #fff);
+
+            /* Animation uses a variable! */
+            animation: var(--star-animation);
+
+            /* Add a transition */
+            transition: background-color 0.5s, box-shadow 0.5s, opacity 0.5s;
+        }
+
+        .star1 {
+            top: 100px;
+            left: 150px;
+            animation-delay: 0.5s;
+            /* Stagger the blinks */
+        }
+
+        .star2 {
+            top: 200px;
+            left: 300px;
+            width: 5px;
+            height: 5px;
+            border-radius: 0;
+            /* Transform uses a variable */
+            transform: var(--star-transform, rotate(45deg));
+            animation-delay: 0.2s;
+            /* Stagger the blinks */
+        }
+
+        .star3 {
+            top: 80px;
+            left: 500px;
+            animation-delay: 1.0s;
+            /* Stagger the blinks */
+        }
+
+
+        /* --- 9. The Mountains (Now uses variables) --- */
+        .mountain {
+            width: 100%;
+            height: 350px;
+            position: absolute;
+            bottom: 80px;
+            /* Add a transition */
+            transition: background-color 0.5s;
+        }
+
+        .mountain-back {
+            /* Color uses a variable */
+            background-color: var(--mtn-back-color, #2a2a5f);
+            clip-path: polygon(0% 100%, 0% 60%, 30% 20%, 65% 50%, 100% 30%, 100% 100%);
+            z-index: 10;
+        }
+
+        .mountain-front {
+            /* Color uses a variable */
+            background-color: var(--mtn-front-color, #3d3d8f);
+            clip-path: polygon(0% 100%, 0% 80%, 40% 40%, 70% 60%, 100% 70%, 100% 100%);
+            z-index: 20;
+        }
+
+
+        /* --- 10. The Ground (Now uses variables) --- */
+        .ground {
+            width: 100%;
+            height: 100px;
+            /* Color uses a variable */
+            background-color: var(--ground-color, #1a1a3a);
+            position: absolute;
+            bottom: 0;
+            z-index: 30;
+            /* Add a transition */
+            transition: background-color 0.5s;
+        }
